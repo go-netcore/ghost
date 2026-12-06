@@ -27,6 +27,7 @@ func (t *ApplicationLifetime) StopApplication() {
 	}
 }
 func (t *ApplicationLifetime) NotifyStarted() {
+	PrintLogo()
 	if t._startedSource != nil {
 		t._startedSource.Cancel()
 	}
