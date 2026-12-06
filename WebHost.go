@@ -153,6 +153,10 @@ func (t *WebHost) startAsync(cancellationToken *threading.CancellationToken) thr
 	t._mu.Unlock()
 	startToken := serviceSource.Token()
 	t.forwardExternalCancellation(cancellationToken, serviceSource)
+	internal.PrintLogo()
+	if !t._options.SuppressStatusMessages {
+		t._logger.Information("hosting environment: %s", t._options.Environment)
+	}
 	hostedTask := executor.StartAsync(startToken)
 	serverTask := server.StartAsync(hostingApp, startToken)
 	if hostedTask == nil || serverTask == nil {
@@ -189,9 +193,6 @@ func (t *WebHost) startAsync(cancellationToken *threading.CancellationToken) thr
 			return
 		}
 		t._applicationLifetime.NotifyStarted()
-		if !t._options.SuppressStatusMessages {
-			t._logger.Information("hosting environment: %s", t._options.Environment)
-		}
 		t.WaitForShutdownAsync(cancellationToken).Wait()
 	}, nil)
 	return waitAllHostTasks(serverTask, startupAndRun)

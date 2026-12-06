@@ -38,6 +38,7 @@ type testServer struct {
 	starts    atomic.Int32
 	stops     atomic.Int32
 	startTask threading.Task
+	onStart   func()
 }
 
 func newTestServer() *testServer {
@@ -52,6 +53,9 @@ func (t *testServer) Features() features.IFeatureCollection {
 
 func (t *testServer) StartAsync(_ http.IHttpApplication, cancellationToken *threading.CancellationToken) threading.Task {
 	t.starts.Add(1)
+	if t.onStart != nil {
+		t.onStart()
+	}
 	if t.startTask != nil {
 		return t.startTask
 	}

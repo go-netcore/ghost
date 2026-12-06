@@ -1,12 +1,15 @@
 package ghost
 
 import (
+	"bytes"
+	"strings"
 	"sync/atomic"
 	"testing"
 	"time"
 
 	abshosting "github.com/go-netcore/abs/hosting"
 	"github.com/go-netcore/core"
+	"github.com/go-netcore/core/logging"
 	"github.com/go-netcore/core/threading"
 	"github.com/go-netcore/ginject"
 )
@@ -183,4 +186,32 @@ func TestWebHostDoesNotNotifyStartedWhenServerExitsBeforeStartup(t *testing.T) {
 	if !host._applicationLifetime.ApplicationStopped().IsCancel() {
 		t.Fatal("application stopped was not notified after server exit")
 	}
+}
+
+func TestWebHostLogsEnvironmentBeforeStartingServer(t *testing.T) {
+	host, server := newBuiltTestHost(t, nil)
+	var output bytes.Buffer
+	options := core.New[*logging.Options]()
+	options.SetColor(false)
+	options.SetWriter(&output)
+	logger := &logging.Logger{}
+	logger.CtorOptions(*options)
+	host._logger = logger
+
+	var environmentLogged atomic.Bool
+	server.onStart = func() {
+		environmentLogged.Store(strings.Contains(output.String(), "hosting environment: development"))
+	}
+
+	runTask := host.RunAsync(nil)
+	waitUntil(t, func() bool {
+		return host._applicationLifetime.ApplicationStarted().IsCancel()
+	}, "application start")
+	if !environmentLogged.Load() {
+		_ = host.StopAsync(nil)
+		runTask.Wait()
+		t.Fatal("hosting environment was not logged before the server started")
+	}
+	_ = host.StopAsync(nil)
+	runTask.Wait()
 }
