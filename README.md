@@ -20,13 +20,13 @@
 ## 使用要求
 
 - Go 1.21 或更高版本。
-- `github.com/go-netcore/abs v1.0.8` 或兼容版本。
+- `github.com/go-netcore/abs v1.0.9` 或兼容版本。
 - `github.com/go-netcore/core v1.0.8` 或兼容版本。
-- `github.com/go-netcore/banality v1.0.2` 或兼容版本。
-- `github.com/go-netcore/configuration v1.0.6` 或兼容版本。
+- `github.com/go-netcore/banality v1.0.3` 或兼容版本。
+- `github.com/go-netcore/configuration v1.0.7` 或兼容版本。
 - `github.com/go-netcore/ginject v1.0.8` 或兼容版本。
-- `github.com/go-netcore/hosting v1.0.4` 或兼容版本。
-- `github.com/go-netcore/http v1.0.6` 或兼容版本。
+- `github.com/go-netcore/hosting v1.0.5` 或兼容版本。
+- `github.com/go-netcore/http v1.0.7` 或兼容版本。
 - `github.com/go-netcore/logging v1.0.6` 或兼容版本。
 
 ## 安装
