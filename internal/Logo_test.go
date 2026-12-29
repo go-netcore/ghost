@@ -16,7 +16,7 @@ func TestWriteLogoRestoresFrameworkBanner(t *testing.T) {
 		t.Fatal(err)
 	}
 	banner := output.String()
-	if !strings.Contains(banner, "\x1b[1;40;33m") || !strings.HasSuffix(banner, "\x1b[0m\n\n") {
+	if !strings.Contains(banner, "\x1b[1;33m") || !strings.HasSuffix(banner, "\x1b[0m\n\n") {
 		t.Fatal("framework logo is missing its terminal color sequence")
 	}
 	if lines := strings.Count(banner, "\n"); lines != 12 {
